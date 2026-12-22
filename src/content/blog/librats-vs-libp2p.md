@@ -3,6 +3,7 @@ title: "librats vs libp2p: what a 5 MB peer-to-peer node buys you"
 seoTitle: "librats vs js-libp2p: a P2P benchmark"
 description: "Benchmarking librats, my C++ peer-to-peer library, against js-libp2p: 22x less memory, a 9.3x small-message gap, and a dead heat on bulk throughput."
 pubDate: 2026-08-23
+updatedDate: 2026-12-22
 tags:
   - "C++"
   - "P2P"
@@ -17,6 +18,8 @@ Every few years I end up needing the same thing: two processes, on two arbitrary
 [librats](https://github.com/DEgITx/librats) is what happened when I finally sat down and did it once, properly, as a library. It's C++, with C, Node.js, Java, Python and Android bindings over the same core, and the whole point of it is to be small enough that putting peer-to-peer into an application is not an architectural decision.
 
 The question I get, reasonably, is *why not just use libp2p*. So this year I stopped hand-waving and measured it.
+
+> **Update, December 2026:** there is a sequel. [librats 4 against go-libp2p, rust-libp2p and js-libp2p](/blog/librats-4-benchmark/), with a lossy network, the Go rematch promised below, and published test programs. The numbers in this post are for librats 2.1.4.
 
 ## Why I didn't just use libp2p
 
