@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import katexCss from 'katex/dist/katex.min.css?url';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import { SITE } from '../../consts.js';
@@ -8,6 +9,7 @@ import {
   formatDate,
   getPosts,
   postPath,
+  proseOnly,
   readingTime,
   relatedPosts,
   tagSlug,
@@ -27,7 +29,7 @@ interface Props {
 }
 
 const { post, posts } = Astro.props;
-const { Content, headings } = await render(post);
+const { Content, headings, remarkPluginFrontmatter } = await render(post);
 
 const { title, seoTitle, description, pubDate, updatedDate, tags } = post.data;
 const url = `${SITE.url}${postPath(post)}`;
@@ -59,7 +61,7 @@ const schema = [
     isPartOf: { '@id': `${SITE.url}/#blog` },
     inLanguage: SITE.lang,
     keywords: tags.join(', '),
-    wordCount: (post.body ?? '').split(/\s+/).filter(Boolean).length,
+    wordCount: proseOnly(post.body ?? '').split(/\s+/).filter(Boolean).length,
     timeRequired: `PT${minutes}M`,
     image: new URL(ogImage, SITE.url).href,
     articleSection: 'Software Engineering',
@@ -88,6 +90,7 @@ const shareUrl = encodeURIComponent(url);
   tags={tags}
   schema={schema}
 >
+  {remarkPluginFrontmatter.hasMath && <link rel="stylesheet" href={katexCss} slot="head" />}
   <article
     class:list={[
       'container-page py-12 sm:py-16',

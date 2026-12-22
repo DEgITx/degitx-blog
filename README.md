@@ -45,6 +45,59 @@ a social card at `/og/<slug>.png`.
 Images go in `public/images/<topic>/`. Reference them as `/images/topic/file.png`. An image
 with alt text is rendered as a `<figure>` with the alt text as a visible caption.
 
+### Charts
+
+A `chart` code fence holds only the data. It is drawn as inline SVG at build time, in the
+site's colours, with a separate layout for phones. A mistake in it fails the build.
+
+````markdown
+```chart
+type: bar
+caption: Shown under the chart, and read out by screen readers.
+scale: shared # optional; one scale for all panels instead of one each
+panels:
+  - title: Resident memory
+    subtitle: 3 s after start # optional
+    better: lower # optional; lower or higher
+    unit: MB # optional
+    decimals: 1 # optional; defaults to the most precise value
+    bars:
+      - librats: 5.0
+      - js-libp2p: 110.9
+    note: Small print under the bars. # optional
+```
+
+```chart
+type: line
+caption: "Quote any text that contains a colon: like this."
+title: Bulk throughput
+unit: MB/s
+x: [4, 8, 16]
+xLabel: acks per window # optional
+series:
+  - name: librats
+    label: librats, one run per point # optional; longer legend text
+    values: [217, 366, 598]
+    show: [4, 16] # optional; x positions whose value is printed
+references: # optional; dotted horizontal lines
+  - name: js-libp2p
+    value: 602
+```
+````
+
+`subtitle`, `better`, `decimals` work in both types. A subject keeps its colour through the
+whole post, matched by its label or name, so spell it the same everywhere. New subjects take
+the next free colour; to choose one, add `colors: { librats: 1 }` (1 to 8) to the first chart
+that uses it.
+
+Diagrams are hand-written `<svg>` inside `<figure class="chart">`, painted with the CSS
+variables from `global.css`; see `ratcast-introduction.md`.
+
+### Formulas
+
+LaTeX between double dollars, rendered by KaTeX at build time: `$$E = mc^2$$` inside a
+sentence, or `$$` on lines of their own around a display formula. A single `$` is plain text.
+
 ## Structure
 
 ```
@@ -54,6 +107,8 @@ src/
   content/blog/          The posts
   data/resume.ts         Career history rendered by /about
   markdown/plugins.js    Sätteri hast plugins: heading anchors, external links, figures
+  markdown/charts.js     ```chart fences to inline SVG
+  markdown/math.js       $$…$$ to KaTeX
   integrations/          Build-time integration writing the legacy redirect stubs
   utils/posts.ts         Sorting, tags, reading time, related posts
   components/            Head/SEO, header, footer, cards, icons

@@ -71,113 +71,84 @@ Intel Core Ultra 7 265KF, 36 GB, Linux, GCC 15.2 `-O3 -DNDEBUG`, Node.js v24.18.
 
 This is the part that isn't close.
 
-<figure class="chart">
-<svg viewBox="0 0 720 386" width="720" height="386" role="img" xmlns="http://www.w3.org/2000/svg">
-  <title>Resident memory, idle and under load. The two panels share a scale, so the length of a bar means the same thing in both.</title>
-  <line x1="151.5" y1="237" x2="151.5" y2="364" stroke="var(--color-border)" stroke-width="1"/>
-  <line x1="151.5" y1="42" x2="151.5" y2="169" stroke="var(--color-border)" stroke-width="1"/>
-  <text x="0" y="12" font-size="13" font-weight="600" fill="var(--color-fg)">Resident memory — node up, no peers</text>
-  <text x="720" y="12" font-size="10.5" text-anchor="end" fill="var(--color-fg-subtle)">↓ lower is better</text>
-  <text x="0" y="30" font-size="11" fill="var(--color-fg-subtle)">VmRSS of the listener, 3 s after it starts listening</text>
-  <text x="140" y="57" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — C++ / TCP</text>
-  <path d="M152 42H163.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-1)"/>
-  <text x="176.0" y="57" font-size="11.5" font-weight="600" fill="var(--color-fg)">5.0 MB</text>
-  <text x="140" y="92" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — C++ / UDP</text>
-  <path d="M152 77H163.4a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-3)"/>
-  <text x="176.4" y="92" font-size="11.5" font-weight="600" fill="var(--color-fg)">5.2 MB</text>
-  <text x="140" y="127" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — Node.js</text>
-  <path d="M152 112H312.8a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-7)"/>
-  <text x="325.8" y="127" font-size="11.5" font-weight="600" fill="var(--color-fg)">55.3 MB</text>
-  <text x="140" y="162" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">js-libp2p — Node.js</text>
-  <path d="M152 147H478.5a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-2)"/>
-  <text x="491.5" y="162" font-size="11.5" font-weight="600" fill="var(--color-fg)">110.9 MB</text>
-  <text x="0" y="207" font-size="13" font-weight="600" fill="var(--color-fg)">Resident memory — holding 100 encrypted peers</text>
-  <text x="720" y="207" font-size="10.5" text-anchor="end" fill="var(--color-fg-subtle)">↓ lower is better</text>
-  <text x="0" y="225" font-size="11" fill="var(--color-fg-subtle)">Same process, same scale, 100 inbound connections from 100 distinct identities</text>
-  <text x="140" y="252" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — C++ / TCP</text>
-  <path d="M152 237H165.4a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-1)"/>
-  <text x="178.4" y="252" font-size="11.5" font-weight="600" fill="var(--color-fg)">5.8 MB</text>
-  <text x="140" y="287" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — C++ / UDP</text>
-  <path d="M152 272H167.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-3)"/>
-  <text x="180.0" y="287" font-size="11.5" font-weight="600" fill="var(--color-fg)">6.4 MB</text>
-  <text x="140" y="322" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — Node.js</text>
-  <path d="M152 307H317.2a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-7)"/>
-  <text x="330.2" y="322" font-size="11.5" font-weight="600" fill="var(--color-fg)">56.8 MB</text>
-  <text x="140" y="357" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">js-libp2p — Node.js</text>
-  <path d="M152 342H620.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-2)"/>
-  <text x="633.0" y="357" font-size="11.5" font-weight="600" fill="var(--color-fg)">158.4 MB</text>
-  <text x="152" y="384" font-size="10.5" fill="var(--color-fg-subtle)">Both panels share one scale, so a bar means the same thing in each.</text>
-</svg>
-<figcaption>Resident memory, idle and under load. The two panels share a scale, so the length of a bar means the same thing in both.</figcaption>
-</figure>
+```chart
+type: bar
+caption: Resident memory, idle and under load. The two panels share a scale, so the length of a bar means the same thing in both.
+scale: shared
+colors:
+  librats — C++ / TCP: 1
+  js-libp2p — Node.js: 2
+  librats — C++ / UDP: 3
+  librats — Node.js: 7
+panels:
+  - title: Resident memory — node up, no peers
+    subtitle: VmRSS of the listener, 3 s after it starts listening
+    better: lower
+    unit: MB
+    decimals: 1
+    bars:
+      - librats — C++ / TCP: 5.0
+      - librats — C++ / UDP: 5.2
+      - librats — Node.js: 55.3
+      - js-libp2p — Node.js: 110.9
+  - title: Resident memory — holding 100 encrypted peers
+    subtitle: Same process, same scale, 100 inbound connections from 100 distinct identities
+    better: lower
+    unit: MB
+    decimals: 1
+    bars:
+      - librats — C++ / TCP: 5.8
+      - librats — C++ / UDP: 6.4
+      - librats — Node.js: 56.8
+      - js-libp2p — Node.js: 158.4
+    note: Both panels share one scale, so a bar means the same thing in each.
+```
 
 Five megabytes to be a running, listening, encrypted P2P node. A hundred and eleven for js-libp2p to do the same. With a hundred peers connected the gap widens rather than narrows, because the two sides are also paying very different amounts *per peer*:
 
-<figure class="chart">
-<svg viewBox="0 0 720 191" width="720" height="191" role="img" xmlns="http://www.w3.org/2000/svg">
-  <title>Marginal cost of a connected peer: 8 KB against 475 KB, a factor of 59.</title>
-  <line x1="151.5" y1="42" x2="151.5" y2="169" stroke="var(--color-border)" stroke-width="1"/>
-  <text x="0" y="12" font-size="13" font-weight="600" fill="var(--color-fg)">What one more peer costs</text>
-  <text x="720" y="12" font-size="10.5" text-anchor="end" fill="var(--color-fg-subtle)">↓ lower is better</text>
-  <text x="0" y="30" font-size="11" fill="var(--color-fg-subtle)">(RSS with 100 peers − RSS idle) ÷ 100</text>
-  <text x="140" y="57" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — C++ / TCP</text>
-  <path d="M152 42H156.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-1)"/>
-  <text x="169.0" y="57" font-size="11.5" font-weight="600" fill="var(--color-fg)">8.1 KB</text>
-  <text x="140" y="92" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — C++ / UDP</text>
-  <path d="M152 77H159.7a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-3)"/>
-  <text x="172.7" y="92" font-size="11.5" font-weight="600" fill="var(--color-fg)">11.8 KB</text>
-  <text x="140" y="127" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — Node.js</text>
-  <path d="M152 112H162.9a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-7)"/>
-  <text x="175.9" y="127" font-size="11.5" font-weight="600" fill="var(--color-fg)">15.0 KB</text>
-  <text x="140" y="162" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">js-libp2p — Node.js</text>
-  <path d="M152 147H620.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-2)"/>
-  <text x="633.0" y="162" font-size="11.5" font-weight="600" fill="var(--color-fg)">475.1 KB</text>
-  <text x="152" y="189" font-size="10.5" fill="var(--color-fg-subtle)">Linear scale — the librats bars really are that short.</text>
-</svg>
-<figcaption>Marginal cost of a connected peer: 8 KB against 475 KB, a factor of 59.</figcaption>
-</figure>
+```chart
+type: bar
+caption: "Marginal cost of a connected peer: 8 KB against 475 KB, a factor of 59."
+panels:
+  - title: What one more peer costs
+    subtitle: (RSS with 100 peers − RSS idle) ÷ 100
+    better: lower
+    unit: KB
+    decimals: 1
+    bars:
+      - librats — C++ / TCP: 8.1
+      - librats — C++ / UDP: 11.8
+      - librats — Node.js: 15.0
+      - js-libp2p — Node.js: 475.1
+    note: Linear scale — the librats bars really are that short.
+```
 
 Eight kilobytes against four hundred and seventy-five. That is the number I care about most, because it's the one that decides whether an idea is possible on a router, a set-top box or a Raspberry Pi. A thousand peers costs librats about 8 MB of connection state; the same thousand peers costs js-libp2p about 475 MB, which on most of the hardware I care about is simply the end of the conversation.
 
-<figure class="chart">
-<svg viewBox="0 0 720 386" width="720" height="386" role="img" xmlns="http://www.w3.org/2000/svg">
-  <title>Startup and connection setup. A libp2p dial negotiates its way through four round trips; librats binds the protocol into the handshake and negotiates nothing.</title>
-  <line x1="151.5" y1="259" x2="151.5" y2="386" stroke="var(--color-border)" stroke-width="1"/>
-  <line x1="151.5" y1="42" x2="151.5" y2="169" stroke="var(--color-border)" stroke-width="1"/>
-  <text x="0" y="12" font-size="13" font-weight="600" fill="var(--color-fg)">Cold start — exec() to a listening node</text>
-  <text x="720" y="12" font-size="10.5" text-anchor="end" fill="var(--color-fg-subtle)">↓ lower is better</text>
-  <text x="0" y="30" font-size="11" fill="var(--color-fg-subtle)">What a CLI, a short-lived worker or a desktop app pays before it can do anything</text>
-  <text x="140" y="57" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — C++ / TCP</text>
-  <path d="M152 42H200.5a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-1)"/>
-  <text x="213.5" y="57" font-size="11.5" font-weight="600" fill="var(--color-fg)">21 ms</text>
-  <text x="140" y="92" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — C++ / UDP</text>
-  <path d="M152 77H212.1a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-3)"/>
-  <text x="225.1" y="92" font-size="11.5" font-weight="600" fill="var(--color-fg)">26 ms</text>
-  <text x="140" y="127" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — Node.js</text>
-  <path d="M152 112H203.5a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-7)"/>
-  <text x="216.5" y="127" font-size="11.5" font-weight="600" fill="var(--color-fg)">22 ms</text>
-  <text x="140" y="162" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">js-libp2p — Node.js</text>
-  <path d="M152 147H620.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-2)"/>
-  <text x="633.0" y="162" font-size="11.5" font-weight="600" fill="var(--color-fg)">188 ms</text>
-  <text x="152" y="189" font-size="10.5" fill="var(--color-fg-subtle)">Measured from exec() to the READY line, Node.js boot included.</text>
-  <text x="0" y="229" font-size="13" font-weight="600" fill="var(--color-fg)">Connection setup rate — 100 cold peers</text>
-  <text x="720" y="229" font-size="10.5" text-anchor="end" fill="var(--color-fg-subtle)">↑ higher is better</text>
-  <text x="0" y="247" font-size="11" fill="var(--color-fg-subtle)">100 distinct identities dialing one listener, encrypted handshake included</text>
-  <text x="140" y="274" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — C++ / TCP</text>
-  <path d="M152 259H510.9a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-1)"/>
-  <text x="523.9" y="274" font-size="11.5" font-weight="600" fill="var(--color-fg)">1 746 /s</text>
-  <text x="140" y="309" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — C++ / UDP</text>
-  <path d="M152 294H620.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-3)"/>
-  <text x="633.0" y="309" font-size="11.5" font-weight="600" fill="var(--color-fg)">2 271 /s</text>
-  <text x="140" y="344" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — Node.js</text>
-  <path d="M152 329H313.2a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-7)"/>
-  <text x="326.2" y="344" font-size="11.5" font-weight="600" fill="var(--color-fg)">795 /s</text>
-  <text x="140" y="379" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">js-libp2p — Node.js</text>
-  <path d="M152 364H213.8a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-2)"/>
-  <text x="226.8" y="379" font-size="11.5" font-weight="600" fill="var(--color-fg)">317 /s</text>
-</svg>
-<figcaption>Startup and connection setup. A libp2p dial negotiates its way through four round trips; librats binds the protocol into the handshake and negotiates nothing.</figcaption>
-</figure>
+```chart
+type: bar
+caption: Startup and connection setup. A libp2p dial negotiates its way through four round trips; librats binds the protocol into the handshake and negotiates nothing.
+panels:
+  - title: Cold start — exec() to a listening node
+    subtitle: What a CLI, a short-lived worker or a desktop app pays before it can do anything
+    better: lower
+    unit: ms
+    bars:
+      - librats — C++ / TCP: 21
+      - librats — C++ / UDP: 26
+      - librats — Node.js: 22
+      - js-libp2p — Node.js: 188
+    note: Measured from exec() to the READY line, Node.js boot included.
+  - title: Connection setup rate — 100 cold peers
+    subtitle: 100 distinct identities dialing one listener, encrypted handshake included
+    better: higher
+    unit: /s
+    bars:
+      - librats — C++ / TCP: 1746
+      - librats — C++ / UDP: 2271
+      - librats — Node.js: 795
+      - js-libp2p — Node.js: 317
+```
 
 Cold start is the one people underrate. If your P2P node lives inside a CLI, a short-lived worker or a desktop app the user launches, 188 ms of startup is 188 ms the user watches. Both Node figures include booting Node itself, which makes the comparison between them the interesting one: the librats addon is up in 22 ms, so what js-libp2p is spending is very largely the cost of resolving and evaluating that 139-package module graph before a node exists at all.
 
@@ -187,106 +158,70 @@ The connection-setup gap has a structural explanation rather than an implementat
 
 One row in this study is not a win for librats, and I'd rather point at it myself:
 
-<figure class="chart">
-<svg viewBox="0 0 720 408" width="720" height="408" role="img" xmlns="http://www.w3.org/2000/svg">
-  <title>The same pair of libraries: a dead heat on bulk, a 9.3x gap on small messages. Peak bandwidth and per-message cost are different questions.</title>
-  <line x1="151.5" y1="259" x2="151.5" y2="386" stroke="var(--color-border)" stroke-width="1"/>
-  <line x1="151.5" y1="42" x2="151.5" y2="169" stroke="var(--color-border)" stroke-width="1"/>
-  <text x="0" y="12" font-size="13" font-weight="600" fill="var(--color-fg)">Bulk throughput — 256 MB in 64 KiB frames</text>
-  <text x="720" y="12" font-size="10.5" text-anchor="end" fill="var(--color-fg-subtle)">↑ higher is better</text>
-  <text x="0" y="30" font-size="11" fill="var(--color-fg-subtle)">Encrypted, over loopback, timed by the receiver between its own stamps</text>
-  <text x="140" y="57" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — C++ / TCP</text>
-  <path d="M152 42H617.7a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-1)"/>
-  <text x="630.7" y="57" font-size="11.5" font-weight="600" fill="var(--color-fg)">600 MB/s</text>
-  <text x="140" y="92" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — C++ / UDP</text>
-  <path d="M152 77H407.5a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-3)"/>
-  <text x="420.5" y="92" font-size="11.5" font-weight="600" fill="var(--color-fg)">332 MB/s</text>
-  <text x="140" y="127" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — Node.js</text>
-  <path d="M152 112H262.6a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-7)"/>
-  <text x="275.6" y="127" font-size="11.5" font-weight="600" fill="var(--color-fg)">146 MB/s</text>
-  <text x="140" y="162" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">js-libp2p — Node.js</text>
-  <path d="M152 147H620.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-2)"/>
-  <text x="633.0" y="162" font-size="11.5" font-weight="600" fill="var(--color-fg)">603 MB/s</text>
-  <text x="152" y="189" font-size="10.5" fill="var(--color-fg-subtle)">Run-to-run variance is ±3–5 %, so the top two bars are a tie, not a ranking.</text>
-  <text x="0" y="229" font-size="13" font-weight="600" fill="var(--color-fg)">Small messages — 200 000 × 256 B</text>
-  <text x="720" y="229" font-size="10.5" text-anchor="end" fill="var(--color-fg-subtle)">↑ higher is better</text>
-  <text x="0" y="247" font-size="11" fill="var(--color-fg-subtle)">Messages per second actually delivered to the receiving application</text>
-  <text x="140" y="274" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — C++ / TCP</text>
-  <path d="M152 259H620.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-1)"/>
-  <text x="633.0" y="274" font-size="11.5" font-weight="600" fill="var(--color-fg)">863 517 /s</text>
-  <text x="140" y="309" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — C++ / UDP</text>
-  <path d="M152 294H543.6a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-3)"/>
-  <text x="556.6" y="309" font-size="11.5" font-weight="600" fill="var(--color-fg)">723 835 /s</text>
-  <text x="140" y="344" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — Node.js</text>
-  <path d="M152 329H241.7a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-7)"/>
-  <text x="254.7" y="344" font-size="11.5" font-weight="600" fill="var(--color-fg)">171 342 /s</text>
-  <text x="140" y="379" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">js-libp2p — Node.js</text>
-  <path d="M152 364H198.7a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-2)"/>
-  <text x="211.7" y="379" font-size="11.5" font-weight="600" fill="var(--color-fg)">92 711 /s</text>
-  <text x="152" y="406" font-size="10.5" fill="var(--color-fg-subtle)">Same two libraries, same wire, same pacing as the panel above.</text>
-</svg>
-<figcaption>The same pair of libraries: a dead heat on bulk, a 9.3x gap on small messages. Peak bandwidth and per-message cost are different questions.</figcaption>
-</figure>
+```chart
+type: bar
+caption: "The same pair of libraries: a dead heat on bulk, a 9.3x gap on small messages. Peak bandwidth and per-message cost are different questions."
+panels:
+  - title: Bulk throughput — 256 MB in 64 KiB frames
+    subtitle: Encrypted, over loopback, timed by the receiver between its own stamps
+    better: higher
+    unit: MB/s
+    bars:
+      - librats — C++ / TCP: 600
+      - librats — C++ / UDP: 332
+      - librats — Node.js: 146
+      - js-libp2p — Node.js: 603
+    note: Run-to-run variance is ±3–5 %, so the top two bars are a tie, not a ranking.
+  - title: Small messages — 200 000 × 256 B
+    subtitle: Messages per second actually delivered to the receiving application
+    better: higher
+    unit: /s
+    bars:
+      - librats — C++ / TCP: 863517
+      - librats — C++ / UDP: 723835
+      - librats — Node.js: 171342
+      - js-libp2p — Node.js: 92711
+    note: Same two libraries, same wire, same pacing as the panel above.
+```
 
 Bulk is a **tie**. Run-to-run variance is ±3–5%, 600 against 603 is noise, and anyone reporting that as a win is selling something. What is not a tie is the small-message row: 863k against 93k, a factor of 9.3, with the same two libraries on the same wire in the same run.
 
 That difference is the whole story, because most peer-to-peer traffic is not bulk. It's gossip, presence, DHT queries, control messages, tiny state updates — hundreds of thousands of small things, not a handful of big ones. Per-message cost is what a P2P node actually pays.
 
-<figure class="chart">
-<svg viewBox="0 0 720 581" width="720" height="581" role="img" xmlns="http://www.w3.org/2000/svg">
-  <title>CPU per unit of work — the figures that survive the move off loopback, because they are costs rather than rates.</title>
-  <line x1="151.5" y1="432" x2="151.5" y2="559" stroke="var(--color-border)" stroke-width="1"/>
-  <line x1="151.5" y1="237" x2="151.5" y2="364" stroke="var(--color-border)" stroke-width="1"/>
-  <line x1="151.5" y1="42" x2="151.5" y2="169" stroke="var(--color-border)" stroke-width="1"/>
-  <text x="0" y="12" font-size="13" font-weight="600" fill="var(--color-fg)">CPU per handshake</text>
-  <text x="720" y="12" font-size="10.5" text-anchor="end" fill="var(--color-fg-subtle)">↓ lower is better</text>
-  <text x="0" y="30" font-size="11" fill="var(--color-fg-subtle)">Both peers summed</text>
-  <text x="140" y="57" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — C++ / TCP</text>
-  <path d="M152 42H230.6a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-1)"/>
-  <text x="243.6" y="57" font-size="11.5" font-weight="600" fill="var(--color-fg)">1.61 ms</text>
-  <text x="140" y="92" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — C++ / UDP</text>
-  <path d="M152 77H220.4a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-3)"/>
-  <text x="233.4" y="92" font-size="11.5" font-weight="600" fill="var(--color-fg)">1.41 ms</text>
-  <text x="140" y="127" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — Node.js</text>
-  <path d="M152 112H368.6a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-7)"/>
-  <text x="381.6" y="127" font-size="11.5" font-weight="600" fill="var(--color-fg)">4.29 ms</text>
-  <text x="140" y="162" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">js-libp2p — Node.js</text>
-  <path d="M152 147H620.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-2)"/>
-  <text x="633.0" y="162" font-size="11.5" font-weight="600" fill="var(--color-fg)">9.19 ms</text>
-  <text x="0" y="207" font-size="13" font-weight="600" fill="var(--color-fg)">CPU per 256-byte message</text>
-  <text x="720" y="207" font-size="10.5" text-anchor="end" fill="var(--color-fg-subtle)">↓ lower is better</text>
-  <text x="0" y="225" font-size="11" fill="var(--color-fg-subtle)">Both peers summed</text>
-  <text x="140" y="252" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — C++ / TCP</text>
-  <path d="M152 237H193.9a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-1)"/>
-  <text x="206.9" y="252" font-size="11.5" font-weight="600" fill="var(--color-fg)">2.27 µs</text>
-  <text x="140" y="287" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — C++ / UDP</text>
-  <path d="M152 272H203.3a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-3)"/>
-  <text x="216.3" y="287" font-size="11.5" font-weight="600" fill="var(--color-fg)">2.74 µs</text>
-  <text x="140" y="322" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — Node.js</text>
-  <path d="M152 307H415.9a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-7)"/>
-  <text x="428.9" y="322" font-size="11.5" font-weight="600" fill="var(--color-fg)">13.27 µs</text>
-  <text x="140" y="357" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">js-libp2p — Node.js</text>
-  <path d="M152 342H620.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-2)"/>
-  <text x="633.0" y="357" font-size="11.5" font-weight="600" fill="var(--color-fg)">23.38 µs</text>
-  <text x="0" y="402" font-size="13" font-weight="600" fill="var(--color-fg)">CPU per gigabyte moved</text>
-  <text x="720" y="402" font-size="10.5" text-anchor="end" fill="var(--color-fg-subtle)">↓ lower is better</text>
-  <text x="0" y="420" font-size="11" fill="var(--color-fg-subtle)">Both peers summed</text>
-  <text x="140" y="447" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — C++ / TCP</text>
-  <path d="M152 432H257.5a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-1)"/>
-  <text x="270.5" y="447" font-size="11.5" font-weight="600" fill="var(--color-fg)">3.27 s</text>
-  <text x="140" y="482" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — C++ / UDP</text>
-  <path d="M152 467H330.2a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-3)"/>
-  <text x="343.2" y="482" font-size="11.5" font-weight="600" fill="var(--color-fg)">5.44 s</text>
-  <text x="140" y="517" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">librats — Node.js</text>
-  <path d="M152 502H620.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-7)"/>
-  <text x="633.0" y="517" font-size="11.5" font-weight="600" fill="var(--color-fg)">14.10 s</text>
-  <text x="140" y="552" font-size="11.5" text-anchor="end" fill="var(--color-fg-muted)">js-libp2p — Node.js</text>
-  <path d="M152 537H304.8a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H152Z" fill="var(--chart-2)"/>
-  <text x="317.8" y="552" font-size="11.5" font-weight="600" fill="var(--color-fg)">4.68 s</text>
-  <text x="152" y="579" font-size="10.5" fill="var(--color-fg-subtle)">Neither side is allowed to spin-wait — that would charge CPU a JS peer cannot spend.</text>
-</svg>
-<figcaption>CPU per unit of work — the figures that survive the move off loopback, because they are costs rather than rates.</figcaption>
-</figure>
+```chart
+type: bar
+caption: CPU per unit of work — the figures that survive the move off loopback, because they are costs rather than rates.
+panels:
+  - title: CPU per handshake
+    subtitle: Both peers summed
+    better: lower
+    unit: ms
+    bars:
+      - librats — C++ / TCP: 1.61
+      - librats — C++ / UDP: 1.41
+      - librats — Node.js: 4.29
+      - js-libp2p — Node.js: 9.19
+  - title: CPU per 256-byte message
+    subtitle: Both peers summed
+    better: lower
+    unit: µs
+    bars:
+      - librats — C++ / TCP: 2.27
+      - librats — C++ / UDP: 2.74
+      - librats — Node.js: 13.27
+      - js-libp2p — Node.js: 23.38
+  - title: CPU per gigabyte moved
+    subtitle: Both peers summed
+    better: lower
+    unit: s
+    decimals: 2
+    bars:
+      - librats — C++ / TCP: 3.27
+      - librats — C++ / UDP: 5.44
+      - librats — Node.js: 14.10
+      - js-libp2p — Node.js: 4.68
+    note: Neither side is allowed to spin-wait — that would charge CPU a JS peer cannot spend.
+```
 
 There's a detail in the bulk column I find more convincing than the throughput tie itself. librats' ChaCha20-Poly1305 runs at **721 MB/s** on this machine — portable C, no AVX assembly, benchmarked at parity with the noise-c reference it was ported from. Node reaches OpenSSL's vectorised implementation, which is meaningfully faster. Both stacks are cipher-bound at these frame sizes. So librats matches js-libp2p's bulk throughput *while running a measurably slower cipher*, which means its non-crypto overhead is much lower — and it does it at 3.27 CPU-seconds per gigabyte against 4.68.
 
@@ -298,43 +233,25 @@ I want to spend a section on this, because the first numbers this study produced
 
 **The first bulk number was 68 MB/s for librats, against 419 for js-libp2p.** It looked like a rout. It was the harness: I was pacing on librats' own writable signal, which produced a send-one-frame / wait / send-one-frame ping-pong that spent 3.2 seconds of a 3.88-second run waiting. Switching to an application credit window fixed the ping-pong but left the ack cadence as a free variable, and that variable turned out to be enormous:
 
-<figure class="chart">
-<svg viewBox="0 0 720 262" width="720" height="262" role="img" xmlns="http://www.w3.org/2000/svg">
-  <title>The first bulk number this study produced was 68 MB/s for librats. Almost all of the difference turned out to be the harness, not the library.</title>
-  <text x="0" y="14" font-size="13" font-weight="600" fill="var(--color-fg)">One knob, a 2.8x swing — and it is not in either library</text>
-  <text x="720" y="14" font-size="10.5" text-anchor="end" fill="var(--color-fg-subtle)">↑ higher is better</text>
-  <text x="0" y="32" font-size="11" fill="var(--color-fg-subtle)">Bulk throughput against the pacing cadence of the harness. Same code on both sides of every point.</text>
-  <line x1="52" y1="216.0" x2="692" y2="216.0" stroke="var(--color-border)" stroke-width="1"/>
-  <text x="42" y="220.0" font-size="10.5" text-anchor="end" fill="var(--color-fg-subtle)">0</text>
-  <line x1="52" y1="177.5" x2="692" y2="177.5" stroke="var(--color-border)" stroke-width="1"/>
-  <text x="42" y="181.5" font-size="10.5" text-anchor="end" fill="var(--color-fg-subtle)">175</text>
-  <line x1="52" y1="139.0" x2="692" y2="139.0" stroke="var(--color-border)" stroke-width="1"/>
-  <text x="42" y="143.0" font-size="10.5" text-anchor="end" fill="var(--color-fg-subtle)">350</text>
-  <line x1="52" y1="100.5" x2="692" y2="100.5" stroke="var(--color-border)" stroke-width="1"/>
-  <text x="42" y="104.5" font-size="10.5" text-anchor="end" fill="var(--color-fg-subtle)">525</text>
-  <line x1="52" y1="62.0" x2="692" y2="62.0" stroke="var(--color-border)" stroke-width="1"/>
-  <text x="42" y="66.0" font-size="10.5" text-anchor="end" fill="var(--color-fg-subtle)">700</text>
-  <text x="0" y="50.0" font-size="10.5" fill="var(--color-fg-subtle)">MB/s</text>
-  <line x1="52" y1="83.6" x2="692" y2="83.6" stroke="var(--chart-2)" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/>
-  <text x="66" y="73.2" font-size="11" fill="var(--color-fg-muted)">js-libp2p — flat at 596–608 MB/s across the same sweep</text>
-  <path d="M52.0 168.3 L212.0 135.5 L372.0 84.4 L532.0 82.5 L692.0 85.8" fill="none" stroke="var(--chart-1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="52.0" cy="168.3" r="4.5" fill="var(--chart-1)" stroke="var(--color-bg)" stroke-width="2"/>
-  <circle cx="212.0" cy="135.5" r="4.5" fill="var(--chart-1)" stroke="var(--color-bg)" stroke-width="2"/>
-  <circle cx="372.0" cy="84.4" r="4.5" fill="var(--chart-1)" stroke="var(--color-bg)" stroke-width="2"/>
-  <circle cx="532.0" cy="82.5" r="4.5" fill="var(--chart-1)" stroke="var(--color-bg)" stroke-width="2"/>
-  <circle cx="692.0" cy="85.8" r="4.5" fill="var(--chart-1)" stroke="var(--color-bg)" stroke-width="2"/>
-  <text x="64.0" y="173.3" font-size="11" font-weight="600" fill="var(--color-fg)">217 MB/s</text>
-  <text x="532.0" y="69.5" font-size="11" font-weight="600" text-anchor="middle" fill="var(--color-fg)">607 MB/s</text>
-  <text x="225.0" y="155.5" font-size="11" fill="var(--color-fg-muted)">librats — C++ / TCP, one ack cadence per point</text>
-  <text x="52.0" y="236.0" font-size="10.5" text-anchor="middle" fill="var(--color-fg-subtle)">4</text>
-  <text x="212.0" y="236.0" font-size="10.5" text-anchor="middle" fill="var(--color-fg-subtle)">8</text>
-  <text x="372.0" y="236.0" font-size="10.5" text-anchor="middle" fill="var(--color-fg-subtle)">16</text>
-  <text x="532.0" y="236.0" font-size="10.5" text-anchor="middle" fill="var(--color-fg-subtle)">32</text>
-  <text x="692.0" y="236.0" font-size="10.5" text-anchor="middle" fill="var(--color-fg-subtle)">64</text>
-  <text x="372.0" y="254.0" font-size="10.5" text-anchor="middle" fill="var(--color-fg-subtle)">acknowledgements per 4 MiB credit window</text>
-</svg>
-<figcaption>The first bulk number this study produced was 68 MB/s for librats. Almost all of the difference turned out to be the harness, not the library.</figcaption>
-</figure>
+```chart
+type: line
+caption: The first bulk number this study produced was 68 MB/s for librats. Almost all of the difference turned out to be the harness, not the library.
+title: One knob, a 2.8x swing — and it is not in either library
+subtitle: Bulk throughput against the pacing cadence of the harness. Same code on both sides of every point.
+better: higher
+unit: MB/s
+x: [4, 8, 16, 32, 64]
+xLabel: acknowledgements per 4 MiB credit window
+series:
+  - name: librats — C++ / TCP
+    label: librats — C++ / TCP, one ack cadence per point
+    values: [217, 366, 598, 607, 592]
+    show: [4, 32]
+references:
+  - name: js-libp2p — Node.js
+    label: js-libp2p — flat at 596–608 MB/s across the same sweep
+    value: 602
+```
 
 A 2.8x swing with no change to either library, on a knob that lives in the *measuring instrument*. js-libp2p barely moved across the same sweep, so any single fixed cadence would have handicapped librats specifically. The fix is to sweep it and report every library at its own best — the one setting nobody can be accused of being disadvantaged by. The generalisation, which I'd now apply to any cross-library transport benchmark I read: **flow-control configuration is not a neutral setting, and a benchmark that doesn't report its pacing isn't interpretable.**
 

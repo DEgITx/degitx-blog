@@ -317,7 +317,8 @@ html.dark {
 
 /* A chart is inline SVG rather than an <img>, so it inherits the page's type
    and colour tokens and follows the theme toggle instead of the OS setting.
-   Wrap one in <figure class="chart"> and let it scroll on narrow screens. */
+   ```chart fences produce a wide and a narrow drawing and one of them is shown;
+   a hand-written <svg> in <figure class="chart"> scrolls on narrow screens. */
 .prose figure.chart {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -333,6 +334,22 @@ html.dark {
   height: auto;
 }
 
+.prose figure.chart svg.chart-narrow {
+  display: none;
+  min-width: 0;
+  max-width: 24rem;
+}
+
+@media (max-width: 40rem) {
+  .prose figure.chart svg.chart-wide {
+    display: none;
+  }
+
+  .prose figure.chart svg.chart-narrow {
+    display: block;
+  }
+}
+
 .prose figure.chart figcaption {
   margin-top: 1rem;
   text-align: left;
@@ -345,6 +362,14 @@ html.dark {
   text-align: center;
   font-size: 0.85rem;
   color: var(--color-fg-subtle);
+}
+
+/* Formulas. A long one scrolls on its own instead of widening the page. */
+.prose .katex-display {
+  margin-block: 1.75em;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.25rem;
 }
 
 /* Inline code */

@@ -9,6 +9,8 @@ import tailwindcss from '@tailwindcss/vite';
 import { satteri } from '@astrojs/markdown-satteri';
 
 import { SITE } from './src/consts.js';
+import { charts } from './src/markdown/charts.js';
+import { math } from './src/markdown/math.js';
 import { articleImages, externalLinks, headingAnchors } from './src/markdown/plugins.js';
 import legacyRedirects from './src/integrations/legacy-redirects.js';
 
@@ -96,6 +98,9 @@ export default defineConfig({
       wrap: false,
     },
     processor: satteri({
+      // Only $$…$$ is math: a single $ is far more often a shell variable or a price here.
+      features: { math: { singleDollarTextMath: false } },
+      mdastPlugins: [charts, math()],
       hastPlugins: [headingAnchors(), externalLinks({ site: SITE.url }), articleImages()],
     }),
   },

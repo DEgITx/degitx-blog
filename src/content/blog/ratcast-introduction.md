@@ -80,7 +80,54 @@ ratcast handles this by rearranging the room on the fly, one viewer at a time:
 - **Through a server.** If a `ratcast-server` is around, it can take one copy and fan it out to many viewers, the way Discord's or Zoom's servers do. The difference is that here the video stays encrypted and the server never gets a key.
 - **Directly**, for as many viewers as your upload still has room for.
 
-![A room of seven: the sharer sends one copy to a ratcast-server, which forwards it to three viewers, and one copy to a viewer who passes it on to two more](/images/ratcast/network-topology.png)
+<figure class="chart">
+<svg viewBox="0 0 560 360" width="560" height="360" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>A room of seven: the sharer sends one copy to a ratcast-server, which forwards it to three viewers, and one copy to a viewer who passes it on to two more</title>
+  <defs><marker id="ratcast-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--chart-1)"/></marker></defs>
+  <rect x="10" y="118" width="140" height="130" rx="8" fill="none" stroke="var(--color-border-strong)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="415" y="178" width="130" height="92" rx="8" fill="none" stroke="var(--color-border-strong)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="91.8" y1="167.5" x2="236" y2="62" stroke="var(--color-border-strong)" stroke-width="7"/>
+  <line x1="326" y1="62" x2="467.2" y2="201.4" stroke="var(--color-border-strong)" stroke-width="7"/>
+  <line x1="90" y1="165.3" x2="203" y2="55" stroke="var(--chart-1)" stroke-width="2" marker-end="url(#ratcast-arrow)"/>
+  <line x1="94.9" y1="186.6" x2="221" y2="228.7" stroke="var(--chart-1)" stroke-width="2" marker-end="url(#ratcast-arrow)"/>
+  <line x1="345" y1="36" x2="420" y2="36" stroke="var(--chart-1)" stroke-width="2" marker-end="url(#ratcast-arrow)"/>
+  <line x1="345" y1="50" x2="461.7" y2="101.9" stroke="var(--chart-1)" stroke-width="2" marker-end="url(#ratcast-arrow)"/>
+  <line x1="326" y1="62" x2="465.8" y2="200" stroke="var(--chart-1)" stroke-width="2" marker-end="url(#ratcast-arrow)"/>
+  <line x1="228.4" y1="248.8" x2="182.9" y2="302.7" stroke="var(--chart-1)" stroke-width="2" marker-end="url(#ratcast-arrow)"/>
+  <line x1="251.6" y1="248.8" x2="297.1" y2="302.7" stroke="var(--chart-1)" stroke-width="2" marker-end="url(#ratcast-arrow)"/>
+  <rect x="205" y="12" width="140" height="50" rx="6" fill="var(--color-elevated)" stroke="var(--color-fg)" stroke-width="1.5"/>
+  <text x="275" y="34" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--color-fg)">ratcast-server</text>
+  <text x="275" y="50" font-size="11" text-anchor="middle" fill="var(--color-fg-muted)">forwarder · relay</text>
+  <circle cx="75" cy="180" r="21" fill="var(--color-elevated)" stroke="var(--chart-1)" stroke-width="2"/>
+  <text x="75" y="184" font-size="12" font-weight="600" text-anchor="middle" fill="var(--color-fg)">S</text>
+  <circle cx="240" cy="235" r="18" fill="var(--color-elevated)" stroke="var(--color-fg)" stroke-width="1.5"/>
+  <text x="240" y="239" font-size="12" font-weight="600" text-anchor="middle" fill="var(--color-fg)">V1</text>
+  <circle cx="440" cy="36" r="18" fill="var(--color-elevated)" stroke="var(--color-fg-subtle)" stroke-width="1.5"/>
+  <text x="440" y="40" font-size="12" font-weight="600" text-anchor="middle" fill="var(--color-fg)">V2</text>
+  <circle cx="480" cy="110" r="18" fill="var(--color-elevated)" stroke="var(--color-fg-subtle)" stroke-width="1.5"/>
+  <text x="480" y="114" font-size="12" font-weight="600" text-anchor="middle" fill="var(--color-fg)">V3</text>
+  <circle cx="480" cy="214" r="18" fill="var(--color-elevated)" stroke="var(--color-fg-subtle)" stroke-width="1.5"/>
+  <text x="480" y="218" font-size="12" font-weight="600" text-anchor="middle" fill="var(--color-fg)">V4</text>
+  <circle cx="170" cy="318" r="18" fill="var(--color-elevated)" stroke="var(--color-fg-subtle)" stroke-width="1.5"/>
+  <text x="170" y="322" font-size="12" font-weight="600" text-anchor="middle" fill="var(--color-fg)">V5</text>
+  <circle cx="310" cy="318" r="18" fill="var(--color-elevated)" stroke="var(--color-fg-subtle)" stroke-width="1.5"/>
+  <text x="310" y="322" font-size="12" font-weight="600" text-anchor="middle" fill="var(--color-fg)">V6</text>
+  <text x="22" y="137" font-size="10.5" fill="var(--color-fg-muted)">Home · NAT</text>
+  <text x="75" y="219" font-size="11" text-anchor="middle" fill="var(--color-fg-muted)">sharing</text>
+  <text x="75" y="235" font-size="11" font-weight="600" text-anchor="middle" fill="var(--color-fg)">2 copies, not 6</text>
+  <text x="126" y="104" font-size="11" text-anchor="end" fill="var(--color-fg-muted)">1 copy</text>
+  <text x="172" y="200" font-size="11" fill="var(--color-fg-muted)">1 copy</text>
+  <text x="266" y="239" font-size="11" fill="var(--color-fg-muted)">relay</text>
+  <text x="275" y="106" font-size="11" text-anchor="middle" fill="var(--color-fg-muted)">server relay:</text>
+  <text x="275" y="121" font-size="11" text-anchor="middle" fill="var(--color-fg-muted)">the S–V4 connection</text>
+  <text x="464" y="40" font-size="11" fill="var(--color-fg-muted)">cone NAT</text>
+  <text x="504" y="114" font-size="11" fill="var(--color-fg-muted)">cone NAT</text>
+  <text x="480" y="257" font-size="10.5" text-anchor="middle" fill="var(--color-fg-muted)">Symmetric NAT</text>
+  <text x="170" y="354" font-size="11" text-anchor="middle" fill="var(--color-fg-muted)">far from the server</text>
+  <text x="310" y="354" font-size="11" text-anchor="middle" fill="var(--color-fg-muted)">far from the server</text>
+</svg>
+<figcaption>A room of seven: the sharer sends one copy to a ratcast-server, which forwards it to three viewers, and one copy to a viewer who passes it on to two more</figcaption>
+</figure>
 
 In the room in that picture the sharer uploads two copies instead of six. Voice always goes directly between people, because it is small and every millisecond of delay is noticeable in a conversation.
 

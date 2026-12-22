@@ -49,11 +49,17 @@ export async function getPostsByTag(slug: string, posts?: Post[]): Promise<Post[
   return all.filter((p) => p.data.tags.some((t) => tagSlug(t) === slug));
 }
 
+/** A post body without its charts and diagrams, whose source is not something anyone reads. */
+export function proseOnly(body: string): string {
+  return body.replace(/```chart\b[\s\S]*?```/g, ' ').replace(/<figure\b[\s\S]*?<\/figure>/g, ' ');
+}
+
 /**
  * Reading time in minutes. Code blocks are scanned much slower than prose in
  * practice, so they are counted at a third of the normal rate.
  */
-export function readingTime(body: string): number {
+export function readingTime(source: string): number {
+  const body = proseOnly(source);
   const codeChars = (body.match(/```[\s\S]*?```/g) ?? []).join('').length;
   const prose = body.replace(/```[\s\S]*?```/g, ' ');
   const words = prose.split(/\s+/).filter(Boolean).length;
